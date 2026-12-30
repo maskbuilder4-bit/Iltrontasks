@@ -1,329 +1,158 @@
-<!--
-  iltron-tasks — self-updating site, no server needed.
-
-  SETUP (one time):
-  1. In your GitHub repo, create three folders: images/, videos/, posts/
-     (GitHub won't let you create an empty folder — just push one file
-     into each, e.g. images/.gitkeep, or your first real file).
-  2. Open this file's <script> tag near the bottom and set:
-       GITHUB_USER   = your GitHub username
-       GITHUB_REPO   = your repo name
-       GITHUB_BRANCH = "main" (or "master")
-  3. Enable GitHub Pages for this repo (Settings → Pages → deploy from
-     branch) and this index.html becomes your live site.
--->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script type="text/javascript">(function(i,m,p,a,c,t){c.ire_o=p;c[p]=c[p]||function(){(c[p].a=c[p].a||[]).push(arguments)};t=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)})('https://utt.impactcdn.com/P-A7732047-f4e0-4c4c-8fed-7fea5056e4201.js','script','impactStat',document,window);impactStat('transformLinks');impactStat('trackImpression');</script>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>iltron-tasks</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>iltrontasks.in | Hand-picked deals</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
 <style>
-
-/* ============ CONFIG: SIMPLE RED THEME ============ */
-:root{
-  --color-bg:      #121212;   /* dark background          */
-  --color-panel:   #1e1e1e;   /* card / panel background  */
-  --color-accent:  #e63946;   /* simple red accent        */
-  --color-text:    #f1f1f1;   /* main text color          */
-  --font-head: 'Rajdhani', sans-serif;
-  --font-body: 'Space Grotesk', sans-serif;
-}
-/* =========================================================================== */
-
-*{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;}
-body{background:var(--color-bg);color:var(--color-text);font-family:var(--font-body);line-height:1.6;}
-img{max-width:100%;display:block;}
-a{color:inherit;text-decoration:none;}
-.wrap{max-width:1100px;margin:0 auto;padding:0 20px;}
-
-header{border-bottom:1px solid rgba(255,255,255,0.08);padding:26px 0 0;}
-.site-title{font-family:var(--font-head);font-weight:700;font-size:2.2rem;letter-spacing:1px;color:var(--color-accent);}
-.site-desc{color:#aaaaaa;font-size:.95rem;margin-top:4px;}
-
-/* Tab Navigation */
-nav.site-nav{display:flex;gap:22px;margin:18px 0 0;overflow-x:auto;}
-nav.site-nav a{
-  font-family:var(--font-head);
-  font-weight:600;
-  font-size:1rem;
-  color:#aaaaaa;
-  padding-bottom:14px;
-  border-bottom:2px solid transparent;
-  white-space:nowrap;
-  cursor:pointer;
-}
-nav.site-nav a:hover, nav.site-nav a.active{
-  color:var(--color-accent);
-  border-color:var(--color-accent);
-}
-
-/* Tab Sections */
-.tab-section { display: none; }
-.tab-section.active { display: block; }
-
-.section-heading{font-family:var(--font-head);font-size:1.6rem;font-weight:700;margin:30px 0 10px;color:var(--color-text);}
-.section-sub{color:#aaaaaa;font-size:.9rem;margin-bottom:20px;}
-
-/* posts */
-.post-card{background:var(--color-panel);border-radius:10px;padding:22px;margin-bottom:18px;border:1px solid rgba(255,255,255,0.06);}
-.post-title{font-family:var(--font-head);font-size:1.4rem;font-weight:700;margin-bottom:6px;color:var(--color-accent);}
-.post-snippet{color:#cccccc;font-size:.95rem;white-space:pre-wrap;}
-
-/* media grid (gallery / nature pics) */
-.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;}
-.media-card{background:var(--color-panel);border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.06);cursor:pointer;}
-.media-card img{width:100%;height:180px;object-fit:cover;}
-.media-caption{padding:10px 12px;font-size:.85rem;color:#cccccc;}
-.media-credit{padding:0 12px 10px;font-size:.72rem;color:#888888;}
-.media-credit a{color:var(--color-accent);}
-
-/* video grid */
-.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
-.video-card{background:var(--color-panel);border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.06);}
-.video-frame{position:relative;padding-top:56.25%;background:#000;}
-.video-frame iframe,.video-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;}
-.video-title{padding:10px 12px;font-size:.9rem;font-weight:600;font-family:var(--font-head);}
-
-.empty-note{color:#888888;font-size:.9rem;padding:6px 0;}
-.load-note{color:#888888;font-size:.85rem;padding:6px 0;}
-
-/* lightbox */
-.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:50;align-items:center;justify-content:center;padding:30px;}
-.lightbox.open{display:flex;}
-.lightbox img{max-width:90vw;max-height:85vh;border-radius:8px;}
-.lightbox-close{position:absolute;top:20px;right:28px;color:#fff;font-size:2rem;cursor:pointer;font-family:var(--font-head);}
-
-footer{margin-top:60px;padding:26px 0;border-top:1px solid rgba(255,255,255,0.08);color:#888888;font-size:.85rem;text-align:center;}
-footer a{color:var(--color-accent);}
-
-@media(max-width:640px){
-  .site-title{font-size:1.7rem;}
-  .section-heading{font-size:1.3rem;}
-}
+:root{--bg:#eef2fb;--card:#fff;--text:#0d1b3e;--muted:#526392;--line:#c9d3ee;--red:#e4181c;--blue:#1a3a8f;--gold:#ffd700;--price:#b80f13;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#08112b;--card:#10214d;--text:#f5f5f5;--muted:#9db0dc;--line:#24386e;--price:#ffd700;color-scheme:dark}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:500 16px 'Rajdhani',sans-serif;color:var(--text);background:var(--bg) radial-gradient(circle,rgba(120,140,200,.16) 1px,transparent 1.5px) 0 0/28px 28px;min-height:100vh}
+h1,h2,.logo,.btn,.chip{font-family:'Bangers',Impact,cursive;letter-spacing:.06em;font-weight:400}
+nav{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;box-shadow:0 4px 0 var(--blue)}
+.logo{font-size:1.7rem}
+header{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--red),#8f0b10 45%,var(--blue));color:#fff;padding:34px 18px}
+header::after{content:"";position:absolute;right:-110px;top:-110px;width:300px;height:300px;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.22) 0 1deg,transparent 1deg 30deg),repeating-radial-gradient(transparent 0 28px,rgba(255,255,255,.2) 28px 30px)}
+h1{font-size:2.7rem;line-height:1;text-shadow:4px 4px 0 #0005;transform:skew(-4deg)}
+h1 span{color:var(--gold)}
+header p{margin-top:8px;opacity:.85}
+main{max-width:1000px;margin:auto;padding:14px 10px 40px}
+input,select{font:700 1rem 'Rajdhani',sans-serif;padding:10px 12px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--text)}
+.tools{display:flex;gap:8px}
+.tools input{flex:1;min-width:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--text);border-radius:20px;padding:5px 14px;font-size:1rem;white-space:nowrap;text-transform:capitalize}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+.card{background:var(--card);border:2px solid var(--line);border-top:4px solid var(--red);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:6px 6px 0 var(--blue)}
+.pic{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;padding:8px}
+.body{padding:8px 10px 10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.name{font-weight:700;line-height:1.15;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{color:var(--muted);font-size:.85rem}
+.price{font:400 1.45rem 'Rajdhani',sans-serif;font-weight:700;color:var(--price)}
+.btn{display:block;margin-top:auto;background:var(--red);color:#fff;text-align:center;text-decoration:none;border-radius:8px;padding:9px;font-size:1.15rem;box-shadow:0 3px 0 var(--blue)}
+dialog{margin:auto;width:min(560px,94vw);max-height:90vh;border:3px solid var(--red);border-radius:14px;background:var(--card);color:var(--text);padding:14px}
+dialog::backdrop{background:#000b}
+dialog .pic{max-height:42vh;border-radius:8px}
+dialog h2{font-size:1.5rem;margin:10px 0 4px}
+dialog p{margin:8px 0;line-height:1.35}
+dialog table{width:100%;border-collapse:collapse;margin:8px 0 14px;text-transform:capitalize}
+td{border-bottom:1px solid var(--line);padding:6px 2px}
+.card.ad{border:3px solid var(--gold);box-shadow:0 0 14px #ffd700aa}
+.tag{align-self:flex-start;background:var(--gold);color:#111;border-radius:4px;padding:0 8px;font-weight:700}
+.close{float:right;background:var(--blue);color:#fff;border:0;border-radius:6px;padding:4px 12px;font-size:1.1rem}
+footer{background:var(--red);border-top:4px solid var(--blue);color:#fff;text-align:center;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
 </style>
-  
 </head>
 <body>
-<!-- Paste this snippet anywhere inside the <body> tag (for example, right after <body>) -->
-<a href="https://link.payoneer.com/Token?t=CEE04AF815DA4CF09553298C63B38F36&src=pl" target="_blank" rel="noopener" class="coffee-btn">☕ Buy Me Coffee</a>
-
-<style>
-.coffee-btn {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  z-index: 100;
-  background-color: var(--color-accent, #e63946);
-  color: #f1f1f1;
-  padding: 10px 16px;
-  border-radius: 6px;
-  font-family: var(--font-head, sans-serif);
-  font-weight: 600;
-  font-size: 0.9rem;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-  transition: opacity 0.2s ease;
-}
-.coffee-btn:hover {
-  opacity: 0.85;
-}
-</style>
-
-<div class="wrap">
-  <header>
-    <div class="site-title">iltron-tasks</div>
-    <div class="site-desc">Photos, videos, posts — and a bit of nature.</div>
-    <nav class="site-nav" id="nav-tabs">
-      <a data-target="posts-section" class="active">Posts</a>
-      <a data-target="gallery-section">Gallery</a>
-      <a data-target="videos-section">Videos</a>
-      <a data-target="nature-section">Nature Pics</a>
-    </nav>
-  </header>
-
-  <main>
-    <!-- Posts Tab -->
-    <section id="posts-section" class="tab-section active">
-      <h2 class="section-heading">Posts</h2>
-      <div id="posts-list"></div>
-    </section>
-
-    <!-- Gallery Tab -->
-    <section id="gallery-section" class="tab-section">
-      <h2 class="section-heading">My Gallery</h2>
-      <div class="section-sub">Photos I've uploaded — click to enlarge</div>
-      <div class="media-grid" id="gallery-grid"></div>
-    </section>
-
-    <!-- Videos Tab -->
-    <section id="videos-section" class="tab-section">
-      <h2 class="section-heading">My Videos</h2>
-      <div class="section-sub">Videos I've uploaded</div>
-      <div class="video-grid" id="video-grid"></div>
-    </section>
-
-    <!-- Nature Tab -->
-    <section id="nature-section" class="tab-section">
-      <h2 class="section-heading">Nature Photography</h2>
-      <div class="section-sub">Popular free nature photos from Pixabay, credited below each image</div>
-      <div class="media-grid" id="nature-grid"></div>
-    </section>
-  </main>
-
-  <footer>
-    &#169; <span id="year"></span> iltron-tasks. Nature photo credits: Pixabay.
-  </footer>
-</div>
-
-<div class="lightbox" id="lightbox">
-  <span class="lightbox-close" id="lightbox-close">&#10005;</span>
-  <img id="lightbox-img" src="" alt=""/>
-</div>
-
+<nav><div class="logo">🕸️ iltrontasks.in</div></nav>
+<header><h1>YOUR <span>FRIENDLY</span><br>NEIGHBORHOOD<br>STORE</h1><p>Hand-picked deals. We may earn a commission when you buy through our links.</p></header>
+<main>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search products" aria-label="Search products">
+    <select id="sort" aria-label="Sort"><option value="">Featured</option><option value="low">Price: low</option><option value="high">Price: high</option><option value="rating">Top rated</option></select>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid">Loading deals…</div>
+</main>
+<dialog id="box"></dialog>
+<footer><h2>🕸️ iltrontasks.in</h2><p>Affiliate links. Price, rating and stock can change; check the seller’s page before buying.</p></footer>
 <script>
-/* ================================================================
-   CONFIG — set your GitHub repo details here, once.
-   ================================================================ */
-var GITHUB_USER   = "maskbuilder4-bit";
-var GITHUB_REPO   = "Iltrontasks";
-var GITHUB_BRANCH = "main";
+const $ = id => document.getElementById(id);
+let items = [], cat = 'all';
 
-var GALLERY_FOLDER = "images";        
-var VIDEOS_FOLDER  = "videos";        
-var POSTS_FOLDER   = "posts";         
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+const money = n => n == null || n === '' ? '' : '₹' + Number(n).toLocaleString('en-IN');
+const stars = p => p.rating ? `★ ${p.rating}` + (p.rating_count ? ` (${Number(p.rating_count).toLocaleString('en-IN')})` : '') : '';
 
-/* ---- NATURE PICS ---- */
-var naturePics = [
-  { img: "https://cdn.pixabay.com/photo/2018/11/17/22/15/trees-3822149_1280.jpg", caption: "Forest wilderness", credit: "jplenio", link: "https://pixabay.com/en/tree-3822149" },
-  { img: "https://cdn.pixabay.com/photo/2018/01/14/23/12/nature-3082832_1280.jpg", caption: "Lake and mountains", credit: "Free-Photos", link: "https://pixabay.com/en/nature-3082832" },
-  { img: "https://cdn.pixabay.com/photo/2018/02/15/21/02/tree-3156341_1280.jpg", caption: "Lone tree landscape", credit: "ErikTanghe", link: "https://pixabay.com/en/tree-3156341" },
-  { img: "https://cdn.pixabay.com/photo/2023/12/01/21/50/sunset-8424565_640.jpg", caption: "Golden sunset", credit: "Pixabay", link: "https://pixabay.com" },
-  { img: "https://cdn.pixabay.com/photo/2021/09/20/21/32/lake-6641880_640.jpg", caption: "Rocky lake shore", credit: "Pixabay", link: "https://pixabay.com" },
-  { img: "https://cdn.pixabay.com/photo/2018/01/25/22/48/nature-3107289_1280.jpg", caption: "Nature close-up", credit: "Elsemargriet", link: "https://pixabay.com/photo-3107289/" }
-];
-
-(function(){
-  /* ---- TAB SWITCHING LOGIC ---- */
-  var navLinks = document.querySelectorAll('#nav-tabs a');
-  var sections = document.querySelectorAll('.tab-section');
-
-  navLinks.forEach(function(link){
-    link.addEventListener('click', function(e){
-      e.preventDefault();
-      var targetId = this.getAttribute('data-target');
-
-      navLinks.forEach(function(l){ l.classList.remove('active'); });
-      sections.forEach(function(s){ s.classList.remove('active'); });
-
-      this.classList.add('active');
-      document.getElementById(targetId).classList.add('active');
-    });
+function picture(p) {
+  const img = el('img', 'pic');
+  img.alt = p.title; img.loading = 'lazy';
+  const tries = [p.image, p.image && 'data/' + p.image, p.image_url].filter(Boolean);
+  const next = () => { if (tries.length) img.src = tries.shift(); };
+  img.onerror = next; next();
+  return img;
+}
+function buy(p) {
+  const a = el('a', 'btn', p.availability === 'OutOfStock' ? 'CHECK STOCK' : 'BUY NOW');
+  const link = p.affiliate_link || p.product_url || '';
+  if (/^https?:\/\//i.test(link)) a.href = link;
+  a.target = '_blank'; a.rel = 'noopener sponsored';
+  a.onclick = e => e.stopPropagation();
+  return a;
+}
+function details(p) {
+  const box = $('box');
+  const x = el('button', 'close', '✕');
+  x.onclick = () => box.close();
+  const table = el('table');
+  [['Brand', p.brand], ['Category', p.category], ['Rating', stars(p)],
+   ['Availability', p.availability === 'InStock' ? 'In stock' : p.availability],
+   ['Warranty', p.warranty_guarantee || 'See seller page']].forEach(([k, v]) => {
+    if (!v) return;
+    const tr = el('tr'); tr.append(el('td', 'meta', k), el('td', '', v)); table.append(tr);
   });
-
-  var IMAGE_EXT = ["png","jpg","jpeg","gif","webp"];
-  var VIDEO_EXT = ["mp4","webm","mov","ogg"];
-
-  var lightbox = document.getElementById('lightbox');
-  var lightboxImg = document.getElementById('lightbox-img');
-  function openLightbox(src, alt){
-    lightboxImg.src = src; lightboxImg.alt = alt;
-    lightbox.classList.add('open');
+  box.replaceChildren(x, picture(p), el('h2', '', p.title), el('div', 'price', money(p.price)),
+    el('p', '', p.description || ''), table, buy(p));
+  box.showModal();
+}
+function show() {
+  const q = $('q').value.toLowerCase(), s = $('sort').value;
+  const list = items.filter(p => (cat === 'all' || p.category === cat) &&
+    `${p.title} ${p.brand} ${p.category}`.toLowerCase().includes(q));
+  if (s) list.sort((a, b) => s === 'rating' ? (b.rating || 0) - (a.rating || 0)
+    : (s === 'low' ? 1 : -1) * ((a.price || 0) - (b.price || 0)));
+  $('grid').replaceChildren(...list.map(p => {
+    const card = el('article', p.ad ? 'card ad' : 'card'), body = el('div', 'body');
+    if (p.ad) body.append(el('div', 'tag', 'AD'));
+    body.append(el('div', 'meta', p.brand || ''), el('div', 'name', p.title),
+      el('div', 'meta', stars(p)), el('div', 'price', money(p.price)), buy(p));
+    card.append(picture(p), body);
+    card.onclick = () => details(p);
+    return card;
+  }));
+  if (!list.length) $('grid').textContent = 'No products found.';
+}
+function chips() {
+  const all = ['all', ...new Set(items.map(p => p.category).filter(Boolean))];
+  $('chips').replaceChildren(...all.map(c => {
+    const b = el('button', 'chip' + (c === cat ? ' on' : ''), c);
+    b.onclick = () => { cat = c; chips(); show(); };
+    return b;
+  }));
+}
+async function get(url) {
+  const r = await fetch(url, { cache: 'no-cache' });
+  if (!r.ok) throw new Error(url);
+  return r.json();
+}
+(async () => {
+  try {
+    const files = await get('data/index.json');
+    const loaded = await Promise.allSettled(files.map(f => get('data/' + encodeURIComponent(f))));
+    const seen = new Map();
+    loaded.forEach(r => r.status === 'fulfilled' && [r.value].flat().forEach(p => {
+      if (!p || !(p.title || p.affiliate_link || p.product_url)) return;
+      p.title = p.title || 'Special offer';
+      seen.set(p.product_url || p.affiliate_link || p.title, p);
+    }));
+    items = [...seen.values()].reverse();
+    chips(); show();
+  } catch (e) {
+    $('grid').textContent = 'Could not load products. Please refresh.';
   }
-  document.getElementById('lightbox-close').addEventListener('click', function(){ lightbox.classList.remove('open'); });
-  lightbox.addEventListener('click', function(e){ if(e.target === lightbox) lightbox.classList.remove('open'); });
-
-  function extOf(name){
-    var parts = name.split('.');
-    return parts.length > 1 ? parts.pop().toLowerCase() : "";
-  }
-  function titleFromFilename(name){
-    return name.replace(/\.[^/.]+$/, "").replace(/[-_]+/g, " ").replace(/\b\w/g, function(c){ return c.toUpperCase(); });
-  }
-
-  function fetchFolder(folder){
-    var url = "https://api.github.com/repos/" + GITHUB_USER + "/" + GITHUB_REPO + "/contents/" + folder + "?ref=" + GITHUB_BRANCH;
-    return fetch(url, { headers: { "Accept": "application/vnd.github.v3+json" } })
-      .then(function(res){ return res.ok ? res.json() : []; })
-      .then(function(data){ return Array.isArray(data) ? data.filter(function(f){ return f.type === "file"; }) : []; })
-      .catch(function(){ return []; });
-  }
-
-  function renderMediaGrid(containerId, items, withCredit, emptyText){
-    var grid = document.getElementById(containerId);
-    if(items.length === 0){
-      grid.innerHTML = '<div class="empty-note">' + emptyText + '</div>';
-      return;
-    }
-    items.forEach(function(item){
-      var card = document.createElement('div');
-      card.className = 'media-card';
-      var creditHtml = withCredit
-        ? '<div class="media-credit">Photo by '+item.credit+' on <a href="'+item.link+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">Pixabay</a></div>'
-        : '';
-      card.innerHTML = '<img src="'+item.img+'" alt="'+item.caption+'"/><div class="media-caption">'+item.caption+'</div>' + creditHtml;
-      card.addEventListener('click', function(){ openLightbox(item.img, item.caption); });
-      grid.appendChild(card);
-    });
-  }
-
-  // ---- Gallery ----
-  fetchFolder(GALLERY_FOLDER).then(function(files){
-    var images = files.filter(function(f){ return IMAGE_EXT.indexOf(extOf(f.name)) !== -1; });
-    var items = images.map(function(f){ return { img: f.download_url, caption: titleFromFilename(f.name) }; });
-    renderMediaGrid('gallery-grid', items, false, 'No images found yet — add files to the "' + GALLERY_FOLDER + '" folder.');
-  });
-
-  // ---- Nature pics ----
-  renderMediaGrid('nature-grid', naturePics, true, 'No nature photos configured.');
-
-  // ---- Videos ----
-  fetchFolder(VIDEOS_FOLDER).then(function(files){
-    var videos = files.filter(function(f){ return VIDEO_EXT.indexOf(extOf(f.name)) !== -1; });
-    var grid = document.getElementById('video-grid');
-    if(videos.length === 0){
-      grid.innerHTML = '<div class="empty-note">No videos found yet — add files to the "' + VIDEOS_FOLDER + '" folder.</div>';
-      return;
-    }
-    videos.forEach(function(f){
-      var card = document.createElement('div');
-      card.className = 'video-card';
-      card.innerHTML = '<div class="video-frame"><video controls preload="metadata" src="'+f.download_url+'"></video></div><div class="video-title">'+titleFromFilename(f.name)+'</div>';
-      grid.appendChild(card);
-    });
-  });
-
-  // ---- Posts ----
-  fetchFolder(POSTS_FOLDER).then(function(files){
-    var posts = files.filter(function(f){ return extOf(f.name) === "txt"; });
-    var postsList = document.getElementById('posts-list');
-    if(posts.length === 0){
-      postsList.innerHTML = '<div class="empty-note">No posts found yet — add .txt files to the "' + POSTS_FOLDER + '" folder.</div>';
-      return;
-    }
-    posts.sort(function(a,b){ return a.name < b.name ? 1 : -1; });
-    postsList.innerHTML = '<div class="load-note">Loading posts…</div>';
-    Promise.all(posts.map(function(f){
-      return fetch(f.download_url).then(function(r){ return r.text(); }).then(function(text){
-        return { title: titleFromFilename(f.name), body: text };
-      }).catch(function(){ return { title: titleFromFilename(f.name), body: "(could not load this post)" }; });
-    })).then(function(results){
-      postsList.innerHTML = "";
-      results.forEach(function(p){
-        var card = document.createElement('article');
-        card.className = 'post-card';
-        card.innerHTML = '<h3 class="post-title">'+p.title+'</h3><div class="post-snippet"></div>';
-        card.querySelector('.post-snippet').textContent = p.body;
-        postsList.appendChild(card);
-      });
-    });
-  });
-
-  document.getElementById('year').textContent = new Date().getFullYear();
 })();
+$('q').oninput = show;
+$('sort').onchange = show;
+$('box').onclick = e => { if (e.target === $('box')) $('box').close(); };
 </script>
-
 </body>
 </html>
